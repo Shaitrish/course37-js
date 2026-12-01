@@ -4,6 +4,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Major upgrades are done by hand: lucide-react, React and their types
+      # must stay in step with @course37/sections.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -11,6 +16,11 @@ updates:
     directory: /templates/next-student-site
     schedule:
       interval: weekly
+    ignore:
+      # Major upgrades are done by hand: lucide-react, React and their types
+      # must stay in step with @course37/sections.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
