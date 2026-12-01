@@ -8,7 +8,7 @@ cd my-school-site
 npm run dev        # http://localhost:3000
 ```
 
-You need Node.js 18.17 or newer and a **publishable key** (`pk_live_...` or `pk_test_...`) from **Course37 admin → Integrations → Developer API**.
+You need Node.js 20.9 or newer (the site runs on Next.js 16) and a **publishable key** (`pk_live_...` or `pk_test_...`) from **Course37 admin → Integrations → Developer API**.
 
 The command:
 1. asks for a folder, the API URL and your key;

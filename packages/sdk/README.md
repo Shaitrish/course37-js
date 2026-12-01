@@ -140,7 +140,7 @@ Common codes:
 - The access token is refreshed 30 seconds before it expires. A request that still gets `401` is refreshed and retried once.
 - Refresh tokens are single-use. Tabs coordinate through `navigator.locks`, so only one tab refreshes and the others pick up the new token.
 - The session ends for good (`onSignedOut` fires) on these codes:
-  - `refresh_token_reused`, a possible token theft, which signs the student out everywhere;
+  - `refresh_token_reused`, when an old refresh token comes back (a possible theft), which signs that session out;
   - `refresh_token_expired`, after 30 days;
   - `session_ended`, signed out from another device or by a password reset.
 

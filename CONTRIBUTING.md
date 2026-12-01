@@ -10,7 +10,7 @@ Thanks for helping. This repository holds three things:
 
 ## Setup
 
-You need Node.js 20+, npm, and [Bun](https://bun.sh) (the SDK's tests use `bun test`).
+You need Node.js 20.9+, npm, and [Bun](https://bun.sh) (the SDK's tests use `bun test`).
 
 ```bash
 npm install          # installs both packages
