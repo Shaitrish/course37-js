@@ -1,0 +1,11 @@
+name: Feature request
+description: Something the SDK or the starter site should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to do
+      description: The problem first; a suggested solution is welcome too.
+    validations:
+      required: true

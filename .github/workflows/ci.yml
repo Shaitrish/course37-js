@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  packages:
+    name: SDK and CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: oven-sh/setup-bun@v2
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+
+  starter:
+    name: Starter site
+    runs-on: ubuntu-latest
+    needs: packages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @course37/sdk
+      - name: Is @course37/sections on npm?
+        id: sections
+        run: |
+          if npm view @course37/sections version > /dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::@course37/sections is not on npm yet, so the starter build is skipped."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install and build the starter
+        if: steps.sections.outputs.published == 'true'
+        working-directory: templates/next-student-site
+        env:
+          # No real API in CI: pages build with their "coming soon" fallbacks.
+          NEXT_PUBLIC_C37_API_URL: http://127.0.0.1:9
+          NEXT_PUBLIC_C37_PUBLISHABLE_KEY: pk_test_ci
+          NEXT_TELEMETRY_DISABLED: 1
+        run: |
+          npm install --no-audit --no-fund
+          npm run build

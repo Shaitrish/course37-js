@@ -1,0 +1,968 @@
+/*
+ * The same base styles as the Course37 student site, so this
+ * site starts with the exact same look. Change anything you like: colours and fonts
+ * come from your Course37 theme (see app/layout.tsx), everything else is here.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@course37/sections/styles.css";
+/* Typography for admin-authored rich text (policy pages, descriptions): the
+   `prose` classes in PROSE_BASE are no-ops without it. tailwind.config is not
+   loaded under Tailwind v4, so the plugin has to be registered here. */
+@plugin "@tailwindcss/typography";
+
+/* Tailwind v4 does not scan node_modules: generate the utilities the Course37
+   sections use too. */
+@source "../node_modules/@course37/sections/dist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), var(--font-bengali);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* Cards/sections use rounded-2xl/3xl. Scale them off --radius (set per-org by
+     DynamicTheme) instead of Tailwind's fixed 1rem/1.5rem. The multipliers keep the
+     default --radius (0.625rem) at exactly 1rem / 1.5rem, and collapse to 0 when the
+     org picks radius "none". */
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2.4);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Full-bleed sections use w-screen (100vw), which includes the vertical
+     scrollbar width on browsers with classic scrollbars — clip the few
+     leaked pixels instead of showing a horizontal scrollbar. On the root
+     element the viewport treats `clip` as hidden (no horizontal scrolling),
+     while vertical scrolling and sticky positioning are unaffected. */
+  html {
+    overflow-x: clip;
+    /* Reserve the scrollbar gutter permanently.
+
+       Radix (Select, Dialog, Dropdown) locks scrolling while an overlay is open by
+       setting `overflow: hidden` on the body. That removes the scrollbar, the page gets
+       wider by its width, and everything reflows — then snaps back on close. Reserving
+       the gutter means the scrollbar appearing or disappearing costs no layout at all. */
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans, var(--font-geist-sans), var(--font-bengali), ui-sans-serif, system-ui, sans-serif) !important;
+  }
+  
+  /* Apply theme font family globally */
+  h1, h2, h3, h4, h5, h6, p, span, div, a, button, input, textarea, select {
+    font-family: inherit;
+  }
+
+  /* Hide scrollbar utility */
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbar styles — thin, rounded, theme-aware, applied site-wide by
+   default so no per-container opt-in is needed. Deliberately unlayered (not
+   inside @layer base) so it always wins over any @layer utilities/components
+   CSS regardless of source order — Tailwind's own layers are lower-priority
+   than unlayered rules in the cascade. .scrollbar-thin is kept as a harmless
+   no-op alias for any existing className references. */
+/* Radix locks scrolling through react-remove-scroll, which sets `data-scroll-locked` on
+   the body and injects:
+
+     body[data-scroll-locked] { overflow: hidden !important; margin-right: <gap>px !important; }
+
+   (its default gapMode is 'margin', not 'padding'). That margin replaces the scrollbar it
+   hides — but `scrollbar-gutter: stable` above already keeps the gutter, so the margin is
+   a second compensation for a gap that never went away, and the page jumped every time a
+   Select or Dialog opened.
+
+   `html body[...]` rather than `body[...]`: the library's rule is also !important and is
+   injected into <head> at RUNTIME, so it always lands after this file. Equal specificity
+   would lose on source order — the extra `html` is what makes this win. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* Same reasoning for the two helper classes it exposes for fixed/full-width chrome. */
+html body[data-scroll-locked] .right-scroll-bar-position {
+  right: 0 !important;
+}
+html body[data-scroll-locked] .width-before-scroll-bar {
+  margin-right: 0 !important;
+}
+
+*, html, body {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(209 213 219) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(209 213 219);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(156 163 175);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Opt-outs. The site-wide rules above are unlayered, so they beat Tailwind's
+   layered `[scrollbar-width:none]` / `[&::-webkit-scrollbar]:hidden` utilities
+   and `.scrollbar-hide` (in @layer base) whatever their specificity — every
+   "hidden" scroll rail (carousel thumbnails, tab strips, chip rows) showed a
+   scrollbar. Restated unlayered here, with higher specificity than `*`. */
+.scrollbar-hide,
+[class*='scrollbar-width:none'] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar,
+[class*='scrollbar-width:none']::-webkit-scrollbar,
+[class*='[&::-webkit-scrollbar]:hidden']::-webkit-scrollbar {
+  display: none;
+}
+
+.dark *,
+.dark html,
+.dark body {
+  scrollbar-color: rgb(75 85 99) transparent;
+}
+
+.dark *::-webkit-scrollbar-thumb {
+  background-color: rgb(75 85 99);
+}
+
+.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(107 114 128);
+}
+
+/* Rich text code styling for Lexical output and editor preview */
+pre,
+.prose pre,
+.ContentEditable__root pre {
+  background-color: oklch(0.96 0.004 255);
+  color: var(--foreground);
+  border: 1px solid oklch(0.86 0.004 255);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  max-width: 100%;
+  line-height: 1.6;
+  font-size: 0.925rem;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dark pre,
+.dark .prose pre,
+.dark .ContentEditable__root pre {
+  background-color: oklch(0.24 0.006 255);
+  border-color: oklch(0.35 0.006 255);
+}
+
+/* Keep exam/question prose code blocks neutral (not reddish) */
+.prose :where(pre):not(:where([class~="not-prose"] *)) {
+  background-color: oklch(0.96 0.004 255) !important;
+  border: 1px solid oklch(0.86 0.004 255) !important;
+  color: var(--foreground) !important;
+}
+
+.dark .prose :where(pre):not(:where([class~="not-prose"] *)) {
+  background-color: oklch(0.24 0.006 255) !important;
+  border-color: oklch(0.35 0.006 255) !important;
+  color: oklch(0.97 0.004 255) !important;
+}
+
+.prose code.block,
+.prose code[class*="language-"] {
+  display: block;
+  width: 100%;
+  background-color: oklch(0.96 0.004 255) !important;
+  border: 1px solid oklch(0.86 0.004 255) !important;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dark .prose code.block,
+.dark .prose code[class*="language-"] {
+  background-color: oklch(0.24 0.006 255) !important;
+  border-color: oklch(0.35 0.006 255) !important;
+  color: oklch(0.97 0.004 255) !important;
+}
+
+pre code,
+.prose pre code,
+.ContentEditable__root pre code {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  white-space: inherit;
+  color: inherit;
+}
+
+code,
+.prose code,
+.ContentEditable__root code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+p code,
+li code,
+td code,
+th code,
+span code {
+  background-color: color-mix(in oklch, var(--muted) 75%, var(--background));
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.35rem;
+}
+
+/* Prism/Lexical token colors for rendered question content */
+.token.keyword,
+.qp-token-keyword {
+  color: #7c3aed;
+  font-weight: 600;
+}
+
+.token.string,
+.qp-token-string {
+  color: #0f766e;
+}
+
+.token.number,
+.qp-token-number {
+  color: #b45309;
+}
+
+.token.comment,
+.qp-token-comment {
+  color: #64748b;
+  font-style: italic;
+}
+
+.dark .token.keyword,
+.dark .qp-token-keyword {
+  color: #c4b5fd;
+}
+
+.dark .token.string,
+.dark .qp-token-string {
+  color: #5eead4;
+}
+
+.dark .token.number,
+.dark .qp-token-number {
+  color: #fbbf24;
+}
+
+.dark .token.comment,
+.dark .qp-token-comment {
+  color: #94a3b8;
+}
+
+/* Enhanced table styling for Lexical editor with corner radius and better dark mode support */
+.lexical-table,
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  margin: 1rem 0 !important;
+  width: 100% !important;
+  display: table !important;
+  table-layout: auto !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+  background-color: var(--card) !important;
+}
+
+.lexical-table td,
+.lexical-table th,
+table td,
+table th {
+  border-right: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 0.75rem 1rem !important;
+  text-align: left !important;
+  min-width: 50px !important;
+  display: table-cell !important;
+  vertical-align: top !important;
+  color: var(--card-foreground) !important;
+}
+
+.lexical-table th,
+table th {
+  background-color: var(--muted) !important;
+  font-weight: 600 !important;
+  color: var(--foreground) !important;
+}
+
+.lexical-table tr,
+table tr {
+  display: table-row !important;
+}
+
+.lexical-table tr:last-child td,
+table tr:last-child td {
+  border-bottom: none !important;
+}
+
+.lexical-table td:last-child,
+.lexical-table th:last-child,
+table td:last-child,
+table th:last-child {
+  border-right: none !important;
+}
+
+.lexical-table tr:nth-child(even),
+table tr:nth-child(even) {
+  background-color: color-mix(in oklch, var(--muted) 30%, transparent) !important;
+}
+
+.lexical-table tr:hover,
+table tr:hover {
+  background-color: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+}
+
+/* Ensure table elements are visible */
+table,
+thead,
+tbody,
+tfoot,
+tr,
+td,
+th {
+  display: table !important;
+}
+
+thead {
+  display: table-header-group !important;
+}
+
+tbody {
+  display: table-row-group !important;
+}
+
+tfoot {
+  display: table-footer-group !important;
+}
+
+tr {
+  display: table-row !important;
+}
+
+td,
+th {
+  display: table-cell !important;
+}
+
+/* Custom Animations for Landing Page */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(12px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+.animate-scroll {
+  animation: scroll 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+/* Grid pattern background */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Card styles */
+.card-interactive {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-interactive:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth section styling - no visible borders between sections */
+section {
+  position: relative;
+}
+
+/* Browser autofill keeps the themed field look. Chrome otherwise forces its own
+   background and `color: fieldtext !important`, which can't be overridden;
+   -webkit-text-fill-color wins over it, and the long transition holds the
+   field's own background instead of the autofill tint. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  transition:
+    background-color 600000s 0s,
+    color 600000s 0s,
+    box-shadow 0.15s;
+}
+
+/* PhoneInput customization to match Input component styling */
+.phone-input-signup .react-international-phone-input-container,
+.phone-input-login .react-international-phone-input-container {
+  width: 100%;
+}
+
+.phone-input-signup .react-international-phone-input,
+.phone-input-login .react-international-phone-input {
+  height: 3rem !important; /* Matches the h-12 email input + buttons */
+  border-radius: 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  font-size: 1.125rem !important; /* 18px - digits stay readable without dwarfing the form */
+  padding: 0.5rem 0.75rem !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+.phone-input-signup .react-international-phone-input:focus,
+.phone-input-login .react-international-phone-input:focus {
+  outline: none !important;
+  border-color: var(--ring) !important;
+  box-shadow: 0 0 0 2px oklch(from var(--ring) l c h / 0.2) !important;
+}
+
+.phone-input-signup .react-international-phone-input::placeholder,
+.phone-input-login .react-international-phone-input::placeholder {
+  color: var(--muted-foreground) !important;
+}
+
+.phone-input-signup .react-international-phone-country-selector-button,
+.phone-input-login .react-international-phone-country-selector-button {
+  height: 3rem !important; /* Match input height */
+  border: 1px solid var(--border) !important;
+  border-right: none !important;
+  background-color: var(--background) !important;
+  border-radius: calc(var(--radius) - 2px) 0 0 calc(var(--radius) - 2px) !important;
+  padding: 0 0.75rem !important;
+}
+
+.phone-input-signup .react-international-phone-country-selector-button:hover,
+.phone-input-login .react-international-phone-country-selector-button:hover {
+  background-color: var(--accent) !important;
+}
+
+.phone-input-signup .react-international-phone-country-selector-button__button-content,
+.phone-input-login .react-international-phone-country-selector-button__button-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Dropdown arrow styling */
+.phone-input-signup .react-international-phone-country-selector-button__dropdown-arrow,
+.phone-input-login .react-international-phone-country-selector-button__dropdown-arrow {
+  border-top-color: var(--foreground) !important;
+}
+
+.phone-input-signup .react-international-phone-country-selector-dropdown,
+.phone-input-login .react-international-phone-country-selector-dropdown {
+  background-color: white !important;
+  border: 1px solid var(--border) !important;
+  border-radius: calc(var(--radius) - 2px) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  z-index: 50 !important;
+}
+
+.dark .phone-input-signup .react-international-phone-country-selector-dropdown,
+.dark .phone-input-login .react-international-phone-country-selector-dropdown {
+  background-color: #1e293b !important;
+}
+
+.phone-input-signup .react-international-phone-country-selector-dropdown__list-item,
+.phone-input-login .react-international-phone-country-selector-dropdown__list-item {
+  padding: 0.625rem 0.75rem !important;
+  color: var(--foreground) !important;
+  font-size: 0.875rem !important;
+  background-color: white !important;
+}
+
+.dark .phone-input-signup .react-international-phone-country-selector-dropdown__list-item,
+.dark .phone-input-login .react-international-phone-country-selector-dropdown__list-item {
+  background-color: #1e293b !important;
+}
+
+.phone-input-signup .react-international-phone-country-selector-dropdown__list-item:hover,
+.phone-input-login .react-international-phone-country-selector-dropdown__list-item:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.dark .phone-input-signup .react-international-phone-country-selector-dropdown__list-item:hover,
+.dark .phone-input-login .react-international-phone-country-selector-dropdown__list-item:hover {
+  background-color: #334155 !important;
+}
+
+.phone-input-signup .react-international-phone-country-selector-dropdown__list-item--selected,
+.phone-input-login .react-international-phone-country-selector-dropdown__list-item--selected {
+  background-color: #0f172a !important;
+  color: white !important;
+}
+
+.dark .phone-input-signup .react-international-phone-country-selector-dropdown__list-item--selected,
+.dark .phone-input-login .react-international-phone-country-selector-dropdown__list-item--selected {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Search input in dropdown */
+.phone-input-signup .react-international-phone-country-selector-dropdown__search,
+.phone-input-login .react-international-phone-country-selector-dropdown__search {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--input) !important;
+  border-radius: calc(var(--radius) - 2px) !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.875rem !important;
+}
+
+.phone-input-signup .react-international-phone-country-selector-dropdown__search::placeholder,
+.phone-input-login .react-international-phone-country-selector-dropdown__search::placeholder {
+  color: var(--muted-foreground) !important;
+}
+
+/* Dial code styling */
+.phone-input-signup .react-international-phone-dial-code-preview,
+.phone-input-login .react-international-phone-dial-code-preview {
+  color: var(--muted-foreground) !important;
+  font-size: 1rem !important;
+}
+
+/* Banner Section Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+/* AI Assistant Typing Cursor */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.ai-typing-cursor::after {
+  content: '▋';
+  animation: blink-cursor 0.8s ease-in-out infinite;
+  margin-left: 1px;
+  color: currentColor;
+  opacity: 0.7;
+}
+
+/*
+ * Vidstack video player (YouTube / HLS / live-session) — mobile fullscreen fix.
+ *
+ * The DefaultVideoLayout ships a center double-tap gesture that toggles
+ * fullscreen (`dblpointerup` -> `toggle:fullscreen`). On touch devices this
+ * fires from ordinary quick taps around the play button, so tapping the video
+ * kept jumping to fullscreen. Disable that gesture on coarse pointers so
+ * fullscreen only happens via the fullscreen button. Tap-to-toggle-controls and
+ * the left/right double-tap seek gestures stay intact; desktop double-click to
+ * fullscreen is unaffected.
+ */
+@media (pointer: coarse) {
+  .vds-video-layout .vds-gesture[action='toggle:fullscreen'] {
+    display: none;
+  }
+}
+
+/*
+ * Vidstack player — CSS fullscreen fallback (see FullscreenFallbackButton in HlsPlayer).
+ *
+ * iPhone exposes no Fullscreen API, so vidstack hides its fullscreen button there. The
+ * fallback button first tries WebKit's video-element fullscreen; if a build offers neither
+ * `webkitEnterFullscreen` nor `webkitSetPresentationMode`, it pins the player over the
+ * viewport with these classes instead. `100dvh` rather than `100vh` so the iOS URL bar
+ * collapsing does not leave the player taller than the visible area.
+ */
+.vds-css-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  z-index: 2147483647 !important;
+  background: #000;
+}
+
+html.vds-css-fullscreen-lock,
+html.vds-css-fullscreen-lock body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+/*
+ * Vidstack YouTube embed — fullscreen crop fix.
+ *
+ * When Vidstack renders its own controls, the YouTube <iframe> is zoomed to
+ * `height: 1000%` (see vidstack base.css `iframe.vds-youtube[data-no-controls]`)
+ * and the provider clips the overflow, which hides YouTube's own title/controls
+ * chrome. That zoom-clip assumes a 16:9 clip box. In fullscreen the player fills
+ * the whole device screen (~20:9 on phones), so the wider clip box crops the top
+ * and bottom of the frame.
+ *
+ * Keep the embed provider locked to 16:9 (centered, pillarboxed) in fullscreen so
+ * the clip box matches the video: the full frame stays visible and YouTube's
+ * chrome stays hidden. HLS/native <video> already letterboxes via
+ * `object-fit: contain`, so this is scoped to embed iframes only. `max-width:100%`
+ * keeps narrower-than-16:9 screens (e.g. 4:3 tablets) from overflowing.
+ */
+[data-media-player][data-fullscreen] [data-media-provider]:has(iframe.vds-youtube) {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+}
+
+/* Sections inside an app column (the student dashboard sits beside the
+   sidebar): cancel the renderer's full-bleed breakout, which is measured
+   against the viewport and would slide under the sidebar and overflow. */
+.c37-contained > [data-section-id] {
+  left: auto;
+  right: auto;
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+}
+
+/* The landing page width (1200px, SECTION_CONTAINER) left wide empty gutters
+   beside the sidebar on large screens. The app column uses its space instead,
+   with a slimmer side padding. */
+.c37-contained .max-w-\[1200px\],
+.c37-contained.c37-align-edges .c37-container-narrow {
+  max-width: 1600px;
+}
+@media (min-width: 1024px) {
+  .c37-contained .lg\:px-8 {
+    padding-inline: 1.5rem;
+  }
+}
+
+/*
+ * Vidstack YouTube embed — quality cap (see YouTubeQualityMenu in YouTubePlayer.tsx).
+ *
+ * YouTube removed setPlaybackQuality() in 2019 and ignores the vq= embed parameter, so
+ * the only lever on an embed's quality is the size the player believes it is drawn at:
+ * its auto quality never exceeds what that size needs. A picked quality lays the iframe
+ * out at that resolution's native width (--yt-w) and scales it back to the box (--yt-s),
+ * which pins YouTube to it. Works both ways: 640px holds 360p in fullscreen; 1280px
+ * scaled down pulls 720p into a small player.
+ */
+[data-media-player][data-yt-cap] [data-media-provider] {
+  justify-content: center;
+}
+[data-media-player][data-yt-cap] iframe.vds-youtube[data-no-controls] {
+  flex: 0 0 auto;
+  width: var(--yt-w) !important;
+  max-width: none !important;
+  transform: scale(var(--yt-s));
+  transform-origin: center center;
+}
+
+/* Live competitive exam room: answer feedback (components/exam/competitive). */
+@keyframes cx-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes cx-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+@keyframes cx-rise {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}

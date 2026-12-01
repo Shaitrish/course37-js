@@ -1,0 +1,43 @@
+{
+  "name": "create-course37-app",
+  "version": "0.1.0",
+  "description": "Create your school's Course37 student website: a Next.js site connected to the Course37 /v1 API.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shaitrish/course37-js.git",
+    "directory": "packages/create-course37-app"
+  },
+  "homepage": "https://github.com/Shaitrish/course37-js/tree/main/packages/create-course37-app#readme",
+  "bugs": "https://github.com/Shaitrish/course37-js/issues",
+  "keywords": [
+    "course37",
+    "create",
+    "starter",
+    "nextjs",
+    "lms",
+    "headless"
+  ],
+  "type": "module",
+  "bin": {
+    "create-course37-app": "./bin/index.js"
+  },
+  "files": [
+    "bin",
+    "template",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "prepack": "node scripts/copy-template.mjs",
+    "test": "node --test"
+  }
+}
