@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { CalendarClock, ClipboardList, ExternalLink, FileText, Globe, Lock, PlayCircle, Radio } from 'lucide-react';
-import type { V1EmbedItem, V1ExamItem, V1LiveSessionItem, V1PdfItem, V1SyllabusSubject } from '@course37/sdk';
+import type { V1EmbedItem, V1ExamItem, V1LiveSessionItem, V1PdfItem } from '@course37/sdk';
 import { useCourse37 } from '@/components/course37-provider';
 import { buildEmbedSrcDoc } from '@/lib/embed-utils';
 import { portalUrl } from '@/lib/portal';
@@ -184,42 +184,6 @@ export function LiveModule({ courseSlug, moduleId }: ModuleProps) {
           );
         })}
       </ul>
-    </ModuleFrame>
-  );
-}
-
-/** The course syllabus (subjects → chapters → topics), read with the public course details. */
-export function CoursePlan({ courseSlug, syllabus }: { courseSlug: string; syllabus: V1SyllabusSubject[] }) {
-  return (
-    <ModuleFrame title="Course syllabus" courseSlug={courseSlug}>
-      {syllabus.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No syllabus has been published for this course.</p>
-      ) : (
-        <div className="space-y-4">
-          {syllabus.map((subject) => (
-            <section key={subject.subject.id} className="rounded-xl border border-border bg-card p-4">
-              <h2 className="text-base font-semibold text-foreground">{subject.subject.name}</h2>
-              <ol className="mt-3 space-y-3">
-                {subject.chapters.map((chapter, i) => (
-                  <li key={chapter.id}>
-                    <p className="text-sm font-medium text-foreground">
-                      {i + 1}. {chapter.name}
-                      {chapter.classCount ? <span className="ml-2 text-xs font-normal text-muted-foreground">{chapter.classCount} classes</span> : null}
-                    </p>
-                    {chapter.topics.length > 0 && (
-                      <ul className="mt-1 list-disc space-y-0.5 pl-9 text-sm text-muted-foreground">
-                        {chapter.topics.map((topic) => (
-                          <li key={topic.id}>{topic.name}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          ))}
-        </div>
-      )}
     </ModuleFrame>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BookOpen, ClipboardList, ExternalLink, FileText, Home, MessagesSquare, Package, UserRound, Book } from 'lucide-react';
+import { BookOpen, ClipboardList, ExternalLink, Home, MessagesSquare, Package, UserRound, Book } from 'lucide-react';
 import type { NormalizedDashboardData } from '@course37/sections/dashboard-section/config';
 import { resolveDashboardCourseVisibility } from '@course37/sections/dashboard-section/config';
 import { getSidebarStyleClasses } from '@course37/sections/dashboard-page/shell/sidebar-styles';
@@ -69,10 +69,6 @@ export function StudentSidebar({ shell, onNavigate }: { shell: NormalizedDashboa
           active: pathname === path,
         });
       }
-    }
-    if (vis.showCourseSyllabus) {
-      const href = `/dashboard/${course.slug}/course-plan`;
-      items.push({ key: 'syllabus', label: 'Course Syllabus', Icon: FileText, href, active: pathname === href });
     }
   }
   if (shell.showNavDigitalGoods) items.push(...external('goods', 'Digital Goods', Book, '/dashboard/my-products'));

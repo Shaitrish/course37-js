@@ -75,7 +75,7 @@ export function CourseHome({ courseSlug, sections, organization }: { courseSlug:
     const home = toCourseHomeCourse(course);
     const labels = DEFAULT_COURSE_HOME_LABELS;
 
-    // Newest six videos across the course's video modules (remember which module each is in).
+    // Newest eight videos across the course's video modules (remember which module each is in).
     const moduleOfVideo = new Map<string, string>();
     const recentVideos = (videos.data ?? [])
       .flatMap((content) =>
@@ -87,7 +87,8 @@ export function CourseHome({ courseSlug, sections, organization }: { courseSlug:
           : [],
       )
       .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
-      .slice(0, 6)
+      // The videos section shows up to 8 (this week's classes always show).
+      .slice(0, 8)
       .map((v) => ({
         id: v.id,
         name: v.name,
@@ -109,7 +110,7 @@ export function CourseHome({ courseSlug, sections, organization }: { courseSlug:
       labels,
       course: home,
       canAccessContent: true,
-      modules: buildModuleCards(home, labels.courseSyllabus),
+      modules: buildModuleCards(home),
       links: buildAccessLinks(home, [], labels.linkLabel),
       schedule: buildSchedule(null),
       videos: { items: recentVideos, loading: needVideos && videos.loading },

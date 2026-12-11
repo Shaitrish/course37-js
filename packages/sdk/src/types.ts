@@ -119,6 +119,7 @@ export interface V1Teacher {
   yearsOfExperience: string | null;
 }
 
+/** @deprecated Course plans were removed; `V1Course.syllabus` is always `[]`. */
 export interface V1SyllabusSubject {
   subject: { id: string; name: string };
   chapters: Array<{
@@ -160,6 +161,7 @@ export interface V1Course {
   keyInfo: V1KeyInfo;
   teachers: V1Teacher[];
   tags: V1Tag[];
+  /** @deprecated Always `[]`: course plans were removed. Kept so older sites don't break. */
   syllabus: V1SyllabusSubject[];
   isBundle: boolean;
   bundleCourses: Array<{ id: string; slug: string; name: string; thumbnail: string | null }>;
@@ -310,6 +312,9 @@ export interface V1VideoItem {
   locked: boolean;
   playback: V1Playback | null;
   notesUrl: string | null;
+  /** The class's interactive Rupok lesson, once its visibility allows (older servers omit it). */
+  rupokLessonUrl?: string | null;
+  rupokLessonTitle?: string | null;
 }
 
 export interface V1PdfItem {
@@ -351,6 +356,8 @@ export interface V1LiveSessionItem {
   endsAt: ISODateString | null;
   locked: boolean;
   recordingUrl: string | null;
+  /** Rupok slides linked to the class (older servers omit it). */
+  rupokLesson?: { title: string; available: boolean; url?: string; embedUrl?: string } | null;
 }
 
 export interface V1EmbedItem {
