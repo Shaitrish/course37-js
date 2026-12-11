@@ -115,17 +115,6 @@ export function toCourseDetailCourse(course: V1Course): CourseDetailCourse {
       linkedCourseId: member.id,
       linkedCourse: { id: member.id, slug: member.slug, name: member.name, thumbnail: member.thumbnail },
     })),
-    coursePlan: {
-      coursePlanModule: course.syllabus.map((subject) => ({
-        id: subject.subject.id,
-        subject: { name: subject.subject.name },
-        coursePlanItems: subject.chapters.map((chapter) => ({
-          id: chapter.id,
-          chapter: { name: chapter.name },
-          topics: chapter.topics,
-        })),
-      })),
-    },
     _count: { students: 0 },
   };
 }

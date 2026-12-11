@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@course37/sdk": "file:../../packages/sdk",
-    "@course37/sections": "^0.1.0",
+    "@course37/sections": "^0.2.0",
     "@tailwindcss/typography": "^0.5.20",
     "@vidstack/react": "^1.15.7",
     "clsx": "^2.1.1",

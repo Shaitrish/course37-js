@@ -463,10 +463,10 @@ const YouTubePlayer = ({
 
   if (error) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-gray-900 text-white">
+      <div className="w-full h-full flex items-center justify-center bg-black text-white">
         <div className="text-center p-8">
           <p className="text-lg font-medium mb-2">Video Error</p>
-          <p className="text-sm text-gray-300 mb-4">{error}</p>
+          <p className="text-sm text-white/70 mb-4">{error}</p>
           <button
             onClick={() => {
               setError(null);
@@ -475,13 +475,13 @@ const YouTubePlayer = ({
               hasSetInitialPosition.current = false;
               retryResumePositionRef.current = null;
             }}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-md text-sm font-medium transition-colors"
+            className="px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 rounded-md text-sm font-medium transition-colors"
           >
             Try Again
           </button>
           <button
             onClick={() => setShowFallback(true)}
-            className="ml-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-md text-sm font-medium transition-colors"
+            className="ml-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-md text-sm font-medium transition-colors"
           >
             Use YouTube Player
           </button>
@@ -492,15 +492,15 @@ const YouTubePlayer = ({
 
   if (isRetrying) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-gray-900 text-white">
+      <div className="w-full h-full flex items-center justify-center bg-black text-white">
         <div className="text-center p-8">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-4"></div>
-          <p className="text-sm text-gray-300">
+          <p className="text-sm text-white/70">
             Reconnecting... (Attempt {retryCount + 1}/{MAX_RETRY_ATTEMPTS})
           </p>
           <button
             onClick={() => setShowFallback(true)}
-            className="mt-4 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-md text-sm font-medium transition-colors"
+            className="mt-4 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-md text-sm font-medium transition-colors"
           >
             Use YouTube Player
           </button>

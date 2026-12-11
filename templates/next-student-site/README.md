@@ -36,7 +36,6 @@ The command asks for your **publishable key** (`pk_live_…`), checks it with Co
 | Course home | `/dashboard/[course]` | Modules, recent videos, live classes, self-paced progress |
 | Videos, PDFs, embeds | `/dashboard/[course]/videos` … | Player with resume and watch progress |
 | Exams, live classes | `/dashboard/[course]/exams`, `/live` | Listed here; taken or joined on your Course37 site |
-| Syllabus | `/dashboard/[course]/course-plan` | Subjects, chapters, topics |
 | Lessons (self-paced) | `/learn/[course]/[lesson]` | Lesson blocks, "Mark as complete", previous/next |
 | Profile | `/profile` | Details, signed-in devices (sign out others), payments |
 
@@ -83,6 +82,8 @@ These come from the current public API and are planned to improve:
 - **Theme:** the background tone and custom CSS set in Course37 are not applied yet.
 - **Course pages:** have no reviews list and no per-course page additions.
 - **Dashboard:** "Today & upcoming" is empty, and course access links (group, Zoom, …) are not shown.
+- **Subject browse:** a Course Modules section set to "Students browse by: Subjects" shows module cards here, because the subject → chapter outline is not in the public API yet.
+- **Class routine:** the weekly routine page is not included yet; it needs a routine endpoint in the public API.
 - **Language:** text written into this template is English. Translate it in the components, or add `next-intl`.
 
 ## License

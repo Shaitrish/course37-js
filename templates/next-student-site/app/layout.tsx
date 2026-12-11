@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Noto_Sans_Bengali } from 'next/font/google';
 import { buildThemeCss, type ThemeCssInput } from '@course37/sections/utils/theme-css';
 import { getThemeFontsHref } from '@course37/sections/utils/fonts';
-import { getOrganization } from '@/lib/course37-server';
+import { getOrganization, keyProblem } from '@/lib/course37-server';
 import { SITE_URL } from '@/lib/config';
 import { Providers } from './providers';
 import './globals.css';
@@ -40,6 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // same function the Course37 site uses, so both look identical.
   const themeCss = buildThemeCss((org?.theme ?? null) as ThemeCssInput | null);
   const fontHref = getThemeFontsHref(org?.theme);
+  const setupProblem = keyProblem();
   const lang = org?.theme?.defaultLanguage || org?.locale?.primaryLanguage || 'en';
 
   return (
@@ -57,8 +58,22 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         )}
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${notoBengali.variable} antialiased`}>
-        <Providers org={org}>{children}</Providers>
+        {/* Without a usable key the student area can't start; say so instead of crashing. */}
+        {setupProblem ? <SetupNeeded reason={setupProblem} /> : <Providers org={org}>{children}</Providers>}
       </body>
     </html>
+  );
+}
+
+function SetupNeeded({ reason }: { reason: string }) {
+  return (
+    <main className="flex min-h-screen items-center justify-center p-6">
+      <div className="max-w-md space-y-2 text-center">
+        <h1 className="text-xl font-semibold text-foreground">Connect this site to Course37</h1>
+        <p className="text-sm text-muted-foreground">
+          {reason} Set <code>NEXT_PUBLIC_C37_PUBLISHABLE_KEY</code> (see <code>.env.example</code>) and rebuild.
+        </p>
+      </div>
+    </main>
   );
 }
