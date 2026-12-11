@@ -46,7 +46,7 @@ export function DarkModeToggle() {
       title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
       aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      {isDarkMode ? <Sun className="size-4 text-orange-500" /> : <Moon className="size-4 text-slate-700 dark:text-slate-300" />}
+      {isDarkMode ? <Sun className="size-4 text-orange-500" /> : <Moon className="size-4 text-foreground" />}
     </button>
   );
 }

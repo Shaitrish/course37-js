@@ -456,10 +456,10 @@ const HlsPlayer = ({
 
   if (error) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-gray-900 text-white">
+      <div className="w-full h-full flex items-center justify-center bg-black text-white">
         <div className="text-center p-8">
           <p className="text-lg font-medium mb-2">Video Error</p>
-          <p className="text-sm text-gray-300">{error}</p>
+          <p className="text-sm text-white/70">{error}</p>
         </div>
       </div>
     );
@@ -475,8 +475,8 @@ const HlsPlayer = ({
     width: '100%',
     height: '100%',
     // Vidstack CSS custom properties for theming
-    '--media-brand': primaryColor || '#009E61',
-    '--media-focus-ring-color': primaryColor || '#009E61',
+    '--media-brand': primaryColor || 'var(--primary)',
+    '--media-focus-ring-color': primaryColor || 'var(--primary)',
   };
 
   return (
