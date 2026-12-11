@@ -55,7 +55,7 @@ jobs:
         env:
           # No real API in CI: pages build with their "coming soon" fallbacks.
           NEXT_PUBLIC_C37_API_URL: http://127.0.0.1:9
-          NEXT_PUBLIC_C37_PUBLISHABLE_KEY: pk_test_ci
+          NEXT_PUBLIC_C37_PUBLISHABLE_KEY: pk_test_ci_placeholder_0000000000
           NEXT_TELEMETRY_DISABLED: 1
         run: |
           npm install --no-audit --no-fund
