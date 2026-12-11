@@ -43,19 +43,19 @@ jobs:
       - name: Is @course37/sections on npm?
         id: sections
         run: |
-          if npm view @course37/sections version > /dev/null 2>&1; then
+          range=$(node -p "require('./templates/next-student-site/package.json').dependencies['@course37/sections']")
+          if [ -n "$(npm view "@course37/sections@$range" version 2>/dev/null)" ]; then
             echo "published=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::@course37/sections is not on npm yet, so the starter build is skipped."
+            echo "::notice::@course37/sections@$range is not on npm yet, so the starter build is skipped."
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Install and build the starter
         if: steps.sections.outputs.published == 'true'
         working-directory: templates/next-student-site
         env:
-          # No real API in CI: pages build with their "coming soon" fallbacks.
+          # No API and no key in CI: the site must still build (it shows its setup screen).
           NEXT_PUBLIC_C37_API_URL: http://127.0.0.1:9
-          NEXT_PUBLIC_C37_PUBLISHABLE_KEY: pk_test_ci_placeholder_0000000000
           NEXT_TELEMETRY_DISABLED: 1
         run: |
           npm install --no-audit --no-fund
