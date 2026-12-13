@@ -27,3 +27,10 @@ export function useMe() {
   const signedIn = useSession().status === 'signed_in';
   return useResource(signedIn ? 'me' : null, () => client.me.get());
 }
+
+/** Subjects → chapters merged over every enrolled course ("My subjects"). */
+export function useSubjectHub() {
+  const { client } = useCourse37();
+  const signedIn = useSession().status === 'signed_in';
+  return useResource(signedIn ? 'subjects' : null, () => client.me.subjects());
+}

@@ -33,6 +33,7 @@ The command asks for your **publishable key** (`pk_live_…`), checks it with Co
 | Course details | `/course/[slug]` | Your "Course Details Page" layout, with price, enroll card and instructors |
 | Sign in / sign up / reset password | `/login` | Your "Login Page" style; codes by SMS or email |
 | Student dashboard | `/dashboard` | Your "Student Dashboard" sections and sidebar settings |
+| My subjects | `/dashboard/subjects` | Subject → chapter → everything in it, across all the student's courses |
 | Course home | `/dashboard/[course]` | Modules, recent videos, live classes, self-paced progress |
 | Videos, PDFs, embeds | `/dashboard/[course]/videos` … | Player with resume and watch progress |
 | Exams, live classes | `/dashboard/[course]/exams`, `/live` | Listed here; taken or joined on your Course37 site |

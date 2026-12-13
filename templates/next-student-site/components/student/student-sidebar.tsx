@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BookOpen, ClipboardList, ExternalLink, FileText, Home, MessagesSquare, Package, UserRound, Book } from 'lucide-react';
+import { BookOpen, ClipboardList, ExternalLink, FileText, Home, Library, MessagesSquare, Package, UserRound, Book } from 'lucide-react';
 import type { NormalizedDashboardData } from '@course37/sections/dashboard-section/config';
 import { resolveDashboardCourseVisibility } from '@course37/sections/dashboard-section/config';
 import { getSidebarStyleClasses } from '@course37/sections/dashboard-page/shell/sidebar-styles';
@@ -10,7 +10,7 @@ import { resolveModuleNav, sortModules } from '@course37/sections/course-home/mo
 import { useCourse37 } from '@/components/course37-provider';
 import { portalUrl } from '@/lib/portal';
 import { cn } from '@/lib/utils';
-import { useEnrollments } from './use-student-data';
+import { useEnrollments, useSubjectHub } from './use-student-data';
 
 type NavItem = {
   key: string;
@@ -36,6 +36,7 @@ export function StudentSidebar({ shell, onNavigate }: { shell: NormalizedDashboa
   const router = useRouter();
   const { org } = useCourse37();
   const { data: enrollments } = useEnrollments();
+  const { data: hub } = useSubjectHub();
   const courses = enrollments?.data ?? [];
   const sb = getSidebarStyleClasses(shell.sidebarStyle);
 
@@ -50,6 +51,10 @@ export function StudentSidebar({ shell, onNavigate }: { shell: NormalizedDashboa
   };
 
   const items: NavItem[] = [{ key: 'courses', label: 'My Courses', Icon: BookOpen, href: '/dashboard', active: pathname === '/dashboard' }];
+  // Subjects merged over every enrolled course; shown once the org tags content with subjects.
+  if (hub?.subjects.length) {
+    items.push({ key: 'subjects', label: 'My Subjects', Icon: Library, href: '/dashboard/subjects', active: !!pathname?.startsWith('/dashboard/subjects') });
+  }
   if (course) {
     if (vis.showCourseHome) {
       items.push({ key: 'home', label: 'Course Home', Icon: Home, href: `/dashboard/${course.slug}`, active: pathname === `/dashboard/${course.slug}` });
