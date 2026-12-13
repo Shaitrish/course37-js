@@ -14,6 +14,7 @@ import type {
   V1CourseSummary,
   V1Curriculum,
   V1Enrollment,
+  V1HubChapter,
   V1Lesson,
   V1List,
   V1ModuleContent,
@@ -23,6 +24,7 @@ import type {
   V1PaymentSummary,
   V1SessionList,
   V1Student,
+  V1SubjectHub,
   V1Tokens,
   V1VideoProgress,
   VideoProgressInput,
@@ -414,6 +416,15 @@ export class Course37Client {
     module: (courseSlug: string, moduleId: string, opts?: RequestOptions) =>
       this.get<V1ModuleContent>(
         `/me/courses/${encodeURIComponent(courseSlug)}/modules/${encodeURIComponent(moduleId)}`,
+        'student',
+        opts,
+      ),
+    /** Subjects → chapters merged over every course the student is enrolled in. */
+    subjects: (opts?: RequestOptions) => this.get<V1SubjectHub>('/me/subjects', 'student', opts),
+    /** One chapter's videos, exams, PDFs and embeds from every enrolled course; chapterId `other` = the subject's chapterless items. */
+    subjectChapter: (subjectId: string, chapterId: string, opts?: RequestOptions) =>
+      this.get<V1HubChapter>(
+        `/me/subjects/${encodeURIComponent(subjectId)}/${encodeURIComponent(chapterId)}`,
         'student',
         opts,
       ),

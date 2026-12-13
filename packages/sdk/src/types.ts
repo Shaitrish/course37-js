@@ -306,6 +306,8 @@ export interface V1VideoItem {
   createdAt: ISODateString;
   subject: Named;
   chapter: Named;
+  /** Further chapters the item is also listed in (besides `chapter`). */
+  extraChapterIds: string[];
   topic: Named;
   locked: boolean;
   playback: V1Playback | null;
@@ -321,6 +323,8 @@ export interface V1PdfItem {
   createdAt: ISODateString;
   subject: Named;
   chapter: Named;
+  /** Further chapters the item is also listed in (besides `chapter`). */
+  extraChapterIds: string[];
   topic: Named;
   locked: boolean;
   url: string | null;
@@ -338,6 +342,8 @@ export interface V1ExamItem {
   createdAt: ISODateString;
   subject: Named;
   chapter: Named;
+  /** Further chapters the item is also listed in (besides `chapter`). */
+  extraChapterIds: string[];
   locked: boolean;
 }
 
@@ -361,10 +367,63 @@ export interface V1EmbedItem {
   createdAt: ISODateString;
   subject: Named;
   chapter: Named;
+  /** Further chapters the item is also listed in (besides `chapter`). */
+  extraChapterIds: string[];
   topic: Named;
   locked: boolean;
   /** Admin-authored embed (iframe) HTML; render sandboxed. */
   embedHtml: string | null;
+}
+
+// ---------------------------------------------------------------------------
+// Subject hub: subjects → chapters across every enrolled course
+// ---------------------------------------------------------------------------
+
+/** A subject or chapter on the subject hub. */
+export interface V1HubNode {
+  id: string;
+  name: string;
+  nameEn: string | null;
+  nameBn: string | null;
+  thumbnail: string | null;
+  /** Bangla-medium image; fall back to `thumbnail`. */
+  thumbnailBn: string | null;
+  color: string | null;
+  /** Items in it across courses; an item listed in two of the student's courses counts twice. */
+  itemCount: number;
+}
+
+export interface V1HubSubject extends V1HubNode {
+  chapters: V1HubNode[];
+  /** Items tagged with the subject but no chapter: read them with chapterId `other`. */
+  hasUnchaptered: boolean;
+}
+
+export interface V1SubjectHub {
+  /** BANGLA | ENGLISH | null: which of nameEn / nameBn to show first. */
+  medium: string | null;
+  courses: Array<{ slug: string; name: string }>;
+  subjects: V1HubSubject[];
+}
+
+/** Where a hub item lives; open it with `me.module(courseSlug, moduleId)`. */
+export interface V1HubPlace {
+  courseSlug: string;
+  courseName: string;
+  moduleId: string;
+}
+
+export interface V1HubChapter {
+  medium: string | null;
+  subject: V1HubNode;
+  /** Null for chapterId `other` (the subject's chapterless items). */
+  chapter: V1HubNode | null;
+  /** Every chapter on the hub, to name an item's `extraChapterIds`. */
+  chapters: Array<{ id: string; name: string; nameEn: string | null; nameBn: string | null; subjectId: string }>;
+  videos: Array<V1VideoItem & V1HubPlace>;
+  quizzes: Array<V1ExamItem & V1HubPlace>;
+  pdfs: Array<V1PdfItem & V1HubPlace>;
+  embeds: Array<V1EmbedItem & V1HubPlace>;
 }
 
 interface ModuleContentBase {

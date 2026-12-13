@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { CalendarClock, ClipboardList, ExternalLink, FileText, Globe, Lock, PlayCircle, Radio } from 'lucide-react';
 import type { V1EmbedItem, V1ExamItem, V1LiveSessionItem, V1PdfItem, V1SyllabusSubject } from '@course37/sdk';
 import { useCourse37 } from '@/components/course37-provider';
@@ -62,7 +63,8 @@ export function PdfModule({ courseSlug, moduleId }: ModuleProps) {
 export function EmbedModule({ courseSlug, moduleId }: ModuleProps) {
   const { content, frame } = useModule(courseSlug, moduleId);
   const embeds = useMemo<V1EmbedItem[]>(() => (content?.type === 'EMBED' ? content.items : []), [content]);
-  const [openId, setOpenId] = useState<string | null>(null);
+  // ?embed=<id> opens that item (links from My subjects).
+  const [openId, setOpenId] = useState<string | null>(useSearchParams().get('embed'));
   if (frame) return frame;
   const current = embeds.find((e) => e.id === openId) ?? embeds.find((e) => !e.locked && e.embedHtml);
 

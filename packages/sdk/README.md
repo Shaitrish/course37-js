@@ -104,6 +104,8 @@ In React, use `useSyncExternalStore(course37.session.subscribe, course37.session
 | `me.enrollments()` | `GET /me/enrollments` |
 | `me.module(courseSlug, moduleId)` | `GET /me/courses/:slug/modules/:id` |
 | `me.curriculum(courseSlug)` | `GET /me/courses/:slug/curriculum` |
+| `me.subjects()` | `GET /me/subjects` (subjects → chapters across every enrolled course) |
+| `me.subjectChapter(subjectId, chapterId)` | `GET /me/subjects/:subjectId/:chapterId` (`other` = no chapter) |
 | `me.lesson(id)`, `me.completeLesson(id)` | `GET /me/lessons/:id`, `POST /me/lessons/:id/complete` |
 | `me.videoProgress(id)`, `me.saveVideoProgress(id, …)` | `GET`/`POST /me/videos/:id/progress` |
 | `me.paymentSummary()` | `GET /me/payments/summary` |
